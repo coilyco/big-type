@@ -1,7 +1,7 @@
 # big type
 
 A full-screen typing toy for toddlers. Play it at
-[typing.coilysiren.me](https://typing.coilysiren.me/), on a laptop or on a
+[typing.coilyco.dev](https://typing.coilyco.dev/), on a laptop or on a
 tablet's on-screen keyboard.
 
 ![Typing C-A-T shows the word in huge white letters with a cat emoji above it](docs/screenshot.png)
@@ -37,10 +37,11 @@ just test          # pre-commit over every file
 - `site/` - the whole app: `index.html`, the web manifest, the service
   worker, and icons. There is no build step.
 - `Dockerfile`, `nginx.conf` - an unprivileged nginx image on port 8080.
-- `scripts/publish-image.sh` - builds, smoke-tests, and pushes
-  `ghcr.io/coilyco/big-type:<full sha>` on every push to main.
+- `scripts/stage-site-artifact.sh` - stages the image's web root for the
+  `build-site` workflow to upload on every push to main.
 
-Rollout, DNS, and TLS live in `coilyco/deploy` under `services/big-type`.
+The S3 publish lives in `coilyco/deploy`, and the bucket, CloudFront host,
+DNS, and TLS in `coilyco/infrastructure` under `aws-project-sites`.
 
 ## Where it came from
 

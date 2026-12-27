@@ -1,6 +1,6 @@
 ---
 name: repo-big-type
-description: Triggers - big-type, big type, typing.coilysiren.me
+description: Triggers - big-type, big type, typing.coilyco.dev
 ---
 
 # repo-big-type
