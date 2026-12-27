@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # The repo gate: pre-commit over every file. The image smoke test needs a
-# Docker daemon, so it runs in `just smoke` locally and in publish-image.sh
-# before every push to the registry.
+# Docker daemon, so it runs in `just smoke` locally.
 set -euo pipefail
 
 if ! command -v pre-commit >/dev/null 2>&1; then

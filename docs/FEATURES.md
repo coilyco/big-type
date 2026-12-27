@@ -11,9 +11,8 @@ What `big-type` currently ships.
   on phones and tablets. See [origin.md](origin.md).
 - **Installable offline app** - a web manifest for full-screen home-screen
   install, and a network-first service worker so the toy opens with no signal.
-- **Container image** - unprivileged nginx on 8080 with `/healthz`, smoke-tested
-  and then published to GHCR at the full commit SHA on every
-  push to main. Rollout lives in `coilyco/deploy`.
+- **Site artifact** - `build-site` uploads the unprivileged nginx image's web
+  root on every push to main, and `coilyco/deploy` publishes it to S3.
 
 ## See also
 

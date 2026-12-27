@@ -5,7 +5,7 @@ ward:
 # Agent instructions
 
 This repo is big type, a full-screen toddler typing toy served at
-typing.coilysiren.me.
+typing.coilyco.dev.
 
 ## Scope
 
@@ -28,11 +28,11 @@ typing.coilysiren.me.
 
 ## Repo boundaries
 
-- `coilyco/deploy` owns rollout, the pull credential, DNS, and TLS. This repo
-  owns the image and the workflow that publishes it.
-- The deploy side depends on `GET /` returning 200 on 8080 and on the image
-  tag being the full 40-character commit SHA. `scripts/smoke-image.sh` checks
-  the first, and `scripts/publish-image.sh` enforces the second.
+- `coilyco/deploy` owns the S3 publish, and `coilyco/infrastructure` owns the
+  bucket, the CloudFront host, DNS, and TLS. This repo owns the site artifact
+  its `build-site` workflow uploads.
+- `scripts/smoke-image.sh` checks that `GET /` returns 200 on 8080, the one
+  thing `build-site` takes from the image: its web root.
 
 ## Commands
 
@@ -52,16 +52,15 @@ worker's own cache.
 
 ## Cross-repo contracts
 
-- Image: `ghcr.io/coilyco/big-type:<full sha>`, pinned by
-  `coilyco/deploy` in `services/big-type/values.env`.
+- Site artifact: `build-site` uploads the image's web root as the `site`
+  artifact, which `coilyco/deploy` syncs to S3 hourly.
 - `documentation-size` is left out of the hook list until the repo has a
   ratified band in the documentation policy.
 
 ## Release
 
-Every push to main runs `build-publish`, which builds, smoke-tests, and pushes
-the SHA-tagged image. There is no `latest` tag. The deploy side's pin
-reconciler picks up new SHAs.
+Every push to main runs `build-site`, which uploads the `site` artifact.
+`coilyco/deploy` publishes the newest one to S3 on its hourly run.
 
 ## Agent rules
 
