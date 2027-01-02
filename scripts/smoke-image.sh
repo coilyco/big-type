@@ -37,7 +37,10 @@ check / "cat:'"
 check /index.html 'Intl.Segmenter'
 check /no/such/path '<title>big type</title>'
 check /manifest.webmanifest '"display": "fullscreen"'
-check /sw.js 'big-type-v1'
+check /sw.js 'big-type-v2'
+check /things.js 'self.ICONS'
+check /things/LICENSE 'MIT License'
+check /things/ladle.svg '<svg'
 check /icons/icon.svg '<svg'
 # busybox wget exits non-zero on 4xx, so read its headers without pipefail.
 headers() { docker exec "${name}" wget -qS -O /dev/null "http://127.0.0.1:8080$1" 2>&1 || true; }

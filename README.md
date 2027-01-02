@@ -9,8 +9,10 @@ tablet's on-screen keyboard.
 Type letters and they build up huge, white on black, shrinking to fit as the
 line grows. When the letters spell a thing, the thing pops up above them:
 C-A-T shows a cat, and carrying on to C-A-R-R-O-T swaps a car for a carrot.
-The word list is about 260 objects, animals, foods, vehicles, and bits of
-nature, all drawn with the device's own emoji. Backspace deletes a letter,
+The word list is about 390 objects, animals, foods, vehicles, and bits of
+nature. About 260 are drawn with the device's own emoji, and about 130 more
+(ladle, windmill, submarine) with vendored line-art SVGs from
+[Tabler Icons](https://github.com/tabler/tabler-icons) (MIT). Backspace deletes a letter,
 Enter clears the screen, and so does going past 40 letters.
 
 Typing stops at a dead end. A letter is kept only while the word could still
@@ -35,7 +37,11 @@ just test          # pre-commit over every file
 ## Layout
 
 - `site/` - the whole app: `index.html`, the web manifest, the service
-  worker, and icons. There is no build step.
+  worker, and icons. There is no build step. `site/things/` holds the vendored
+  SVGs and their MIT license, and `site/things.js` maps each word to its file.
+- `scripts/things-map.json`, `scripts/vendor-things.py` - the word-to-icon
+  map and the script that copies those SVGs in. `just vendor-things <checkout>`
+  re-runs it against a Tabler Icons checkout at the pinned commit.
 - `Dockerfile`, `nginx.conf` - an unprivileged nginx image on port 8080.
 - `scripts/stage-site-artifact.sh` - stages the image's web root for the
   `build-site` workflow to upload on every push to main.

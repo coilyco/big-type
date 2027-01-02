@@ -1,7 +1,11 @@
 // Network-first for everything, cache as fallback: a fresh deploy always wins
 // when online, and the toy still opens on a tablet with no signal.
-const CACHE = 'big-type-v1';
+// things.js lists the vendored icons, so the worker caches them for offline play too.
+try { importScripts('things.js'); } catch (_) {}
+const CACHE = 'big-type-v2';
 const SHELL = [
+  'things.js',
+  ...Object.values(self.ICONS || {}),
   './',
   'manifest.webmanifest',
   'icons/icon.svg',
