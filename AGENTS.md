@@ -13,7 +13,8 @@ typing.coilyco.dev.
   step and no dependencies. Keep it that way.
 - The audience is a toddler with a tablet. Anything that can zoom, scroll,
   navigate away, or show a dialog is a bug.
-- `THINGS` in `site/index.html` maps a word to its picture. It holds objects
+- `THINGS` in `site/index.html` maps a word to its emoji, and `site/things.js`
+  (generated, see below) maps further words to vendored SVGs. Both hold objects
   only: animals, food, vehicles, toys, nature. Never people, faces, hands, or
   gestures, which in practice means no emoji that takes a skin-tone modifier.
 
@@ -21,6 +22,10 @@ typing.coilyco.dev.
 
 - `site/index.html` holds the whole game. `site/sw.js` is the service worker,
   and `site/manifest.webmanifest` plus `site/icons/` make it installable.
+- `scripts/things-map.json` is the word-to-icon map and `scripts/vendor-things.py`
+  copies the SVGs and the upstream MIT license into `site/things/` and writes
+  `site/things.js`. Edit the map and re-run the script, never the generated
+  files, and keep an emoji word out of the map.
 - `Dockerfile` and `nginx.conf` serve `site/` from nginx-unprivileged on 8080.
 - `scripts/` holds the repo gate, the image smoke test, and the trusted image
   publisher. `README.md`, `AGENTS.md`, `docs/FEATURES.md`, and the `justfile`
